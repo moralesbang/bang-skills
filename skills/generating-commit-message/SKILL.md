@@ -20,7 +20,6 @@ effort: medium
    ```
    If it fails, fix the reported error and validate again. Repeat until it passes. If the script cannot run, tell the user and do not commit.
 
-   If the user or the repo calls for a style the script rejects (gitmoji, another language), do not commit in that style. Show a validated alternative and ask.
 5. Show the message to the user. If your reply suggests any other message, validate it first. Run `git commit` only if the user asked you to commit, using the validated text unchanged.
 
 ## Rules
