@@ -57,7 +57,7 @@ def validate(message):
     desc = match["desc"]
     if desc[0].isupper():
         errors.append(f"Start the description in lowercase: {desc!r}.")
-    if desc.endswith("."):
+    if desc.rstrip().endswith("."):
         errors.append("Remove the trailing period from the description.")
 
     if len(lines) > 1 and lines[1].strip():
