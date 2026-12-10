@@ -1,151 +1,59 @@
 ---
-name: Generating commit message
-description: Generates a commit message using conventional-commit specification. Use when want to needing a message commit
+name: generating-commit-message
+description: Generates Conventional Commits messages from staged git changes. Use whenever the user asks to commit, or to write, draft, fix, or check a commit message, and before every `git commit`.
 model: haiku
 effort: medium
 ---
 
 # Generating commit message 
 
-## Genera message
-Take the the changes diff and generate the commit message should be structured as follows:
+## Workflow
+
+1. Run `git diff --staged`. If it is empty, tell the user nothing is staged and stop. Do not stage files yourself.
+2. If the diff mixes unrelated changes (e.g. a bug fix and a new feature), propose splitting it into separate commits and stop.
+3. Write the message following the rules below.
+4. Validate the exact text you will show or commit. Always run the script; checking the rules by hand does not count. Run it as a single command, without `cd`:
+   ```bash
+   python3 "${CLAUDE_SKILL_DIR}/scripts/validate_commit.py" <<'EOF'
+   <message>
+   EOF
+   ```
+   If it fails, fix the reported error and validate again. Repeat until it passes. If the script cannot run, tell the user and do not commit.
+5. Show the message to the user. Run `git commit` only if the user asked you to commit, using the validated text unchanged.
+
+## Rules
+
+- Follow the Conventional Commits specification. Write in English, in the imperative mood: "add", not "added" or "adds".
+- Keep the header at 72 characters or fewer, lowercase after the colon, with no trailing period.
+- Use the scope for the main module or directory touched. Omit it when the change spans unrelated areas.
+- Add a body only when the reason for the change is not obvious from the header. Explain why, not what. Wrap lines at 72 characters.
+- For breaking changes, add `!` after the type or scope and a `BREAKING CHANGE:` footer that says how to migrate.
+- Put issue references in footers: `Refs: #123`, `Closes: #45`.
+
+## Examples
+
+**Input:** diff adds a `--json` flag to the `export` command in `src/cli/export.ts`.
 
 ```
-<type>[optional scope]: <description>
-
-[optional body]
-
-[optional footer(s)]
-
+feat(cli): add --json flag to export command
 ```
 
-The commit contains the following structural elements:
+**Input:** diff wraps a null check around `user.profile` in `src/auth/session.ts`. The linked issue is #210.
 
-1. fix: a commit of the type fix patches a bug in your codebase (this correlates with PATCH in Semantic Versioning).
-2. feat: a commit of the type feat introduces a new feature to the codebase (this correlates with MINOR in Semantic Versioning).
-3. BREAKING CHANGE: a commit that has a footer BREAKING CHANGE:, or appends a ! after the type/scope, introduces a breaking API change (correlating with MAJOR in Semantic Versioning). A BREAKING CHANGE can be part of commits of any type.
-4. types other than fix: and feat: are allowed, for example: `build:`, `chore:`, `ci:`, `docs:`, `style:`, `refactor:`, `perf:`, `test:`, and others.
-5. footers other than BREAKING CHANGE: <description> may be provided and follow a convention similar to git trailer format.
-
-Additional types are not mandated by the Conventional Commits specification, and have no implicit effect in Semantic Versioning (unless they include a BREAKING CHANGE). A scope may be provided to a commit’s type, to provide additional contextual information and is contained within parenthesis, e.g., `feat(parser): add ability to parse arrays`.
-
-## Commit message examples
-
-**Description and breaking change footer**
-Output:
 ```
-feat: allow provided config object to extend other configs
+fix(auth): handle users without a profile on login
 
-BREAKING CHANGE: `extends` key in config file is now used for extending other config files
+Accounts created through SSO have no profile row, so reading
+user.profile.locale crashed the session handler.
+
+Closes: #210
 ```
 
-**With ! to draw attention to breaking change**
-Output:
+**Input:** diff renames the `timeout` config key to `timeoutMs` and removes the old key.
+
 ```
-feat!: send an email to the customer when a product is shipped
+refactor(config)!: rename timeout to timeoutMs
+
+BREAKING CHANGE: replace `timeout` with `timeoutMs` in config files.
+The value is now read as milliseconds instead of seconds.
 ```
-
-**Scope and ! to draw attention to breaking change**
-Output:
-```
-feat(api)!: send an email to the customer when a product is shipped
-```
-
-**With both ! and BREAKING CHANGE footer**
-Output:
-```
-feat!: drop support for Node 6
-
-BREAKING CHANGE: use JavaScript features not available in Node 6.
-```
-
-**No body**
-Output:
-```
-docs: correct spelling of CHANGELOG
-```
-
-**With scope**
-Output:
-```
-feat(lang): add Polish language
-```
-
-**Multi-paragraph body and multiple footers**
-Output:
-```
-fix: prevent racing of requests
-
-Introduce a request id and a reference to latest request. Dismiss
-incoming responses other than from latest request.
-
-Remove timeouts which were used to mitigate the racing issue but are
-obsolete now.
-
-Reviewed-by: Z
-Refs: #123
-```
-
-## Validate result
-
-To validate the commit message use:
-```python
-import re
-
-COMMIT_RE = re.compile(
-    r"^(?P<type>[a-zA-Z]+)"               # type: feat, fix, docs...
-    r"(?:\((?P<scope>[^()\r\n]+)\))?"     # optional (scope)
-    r"(?P<breaking>!)?"                   # optional ! for breaking change
-    r": (?P<description>\S[^\r\n]*)"      # ": " + description
-    r"(?:\r?\n\r?\n(?P<rest>[\s\S]*\S))?" # optional blank line + body/footers
-    r"\s*$"
-)
-
-# Footer: "Token: value" or "Token #value"; token uses '-' instead of spaces,
-# except the special "BREAKING CHANGE" / "BREAKING-CHANGE".
-FOOTER_RE = re.compile(
-    r"^(?P<token>BREAKING[ -]CHANGE|[\w-]+)(?:: | #)(?P<value>.+)$"
-)
-
-def validate_commit(message: str) -> dict | None:
-    """Return the parsed parts if `message` follows the conventional commit
-    structure, otherwise None."""
-    match = COMMIT_RE.match(message)
-    if not match:
-        return None
-
-    result = {
-        "type": match["type"],
-        "scope": match["scope"],
-        "description": match["description"].strip(),
-        "body": None,
-        "footers": {},
-        "breaking": bool(match["breaking"]),
-    }
-
-    if match["rest"]:
-        paragraphs = re.split(r"\r?\n\s*\r?\n", match["rest"])
-        last_lines = paragraphs[-1].splitlines()
-        # The last paragraph is the footer block if its first line is a footer.
-        if FOOTER_RE.match(last_lines[0]):
-            paragraphs.pop()
-            key = None
-            for line in last_lines:
-                footer = FOOTER_RE.match(line)
-                if footer:
-                    key = footer["token"]
-                    result["footers"][key] = footer["value"]
-                else:  # continuation of a multi-line footer value
-                    result["footers"][key] += "\n" + line
-        if paragraphs:
-            result["body"] = "\n\n".join(paragraphs)
-
-    if any(k.startswith("BREAKING") for k in result["footers"]):
-        result["breaking"] = True
-
-    return result
-
-def is_valid_commit(message: str) -> bool:
-    return validate_commit(message) is not None
-```
-
