@@ -44,12 +44,11 @@ def validate(message):
         ]
 
     errors = []
-    if match["type"].lower() in TYPES and match["type"] not in TYPES:
-        errors.append(f"Write the type in lowercase: {match['type'].lower()!r}.")
-    elif match["type"] not in TYPES:
-        errors.append(
-            f"Unknown type {match['type']!r}. Use one of: {', '.join(TYPES)}."
-        )
+    kind = match["type"]
+    if kind.lower() in TYPES and kind not in TYPES:
+        errors.append(f"Write the type in lowercase: {kind.lower()!r}.")
+    elif kind not in TYPES:
+        errors.append(f"Unknown type {kind!r}. Use one of: {', '.join(TYPES)}.")
     if len(header) > MAX_HEADER:
         errors.append(
             f"Header is {len(header)} characters; shorten it to {MAX_HEADER} or fewer."
