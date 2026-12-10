@@ -62,6 +62,33 @@ Apply safe changes (cleanup, formatting) automatically; propose structural refac
 
 Hand off to `commit-planning` when done.
 
+## Saturday, Dec 12: `setup-project`
+
+Problem: projects lack a known place for decisions and docs, so knowledge ends up in code comments. `no-comments` needs a map of where each kind of knowledge lives.
+
+- If the project has no `docs/`, create the structure: `docs/adr/` for architecture decisions, plus whatever the project needs (guides, runbooks, etc.).
+- Create or update a **map**, e.g. `docs/README.md`: what kind of information goes where and how files are named.
+- If `docs/` already exists, don't reorganize it: read what's there and write the map from it.
+- Configure the project's linter to forbid comments. The rule depends on the language; research what exists for each.
+
+## Sunday, Dec 13: `no-comments`
+
+Problem: comments drift from the code. Each one should become code, a test, or a document, or be deleted.
+
+Reads the `setup-project` map and routes each comment in the change:
+
+| The comment… | Action |
+|---|---|
+| Restates what the code says | Delete it |
+| Explains something a better name could say | Rename or extract a function; delete it |
+| Describes a rule ("this must never be negative") | Turn it into a type, a validation, or a test |
+| Explains why a decision was made | Create an ADR and register it in the map |
+| Documents how to use or maintain something | Move it to the document the map points to |
+| Is a `TODO` or `FIXME` | Turn it into an issue |
+
+- Read `pstack:no-comments` first: it already hunts comments and turns rules into code. This one adds routing through the map.
+- `polish` calls `no-comments` in its cleanup step instead of having its own comment rule.
+
 ## More ideas
 
 - `pr-description`: PR title and body from commits and the diff.
