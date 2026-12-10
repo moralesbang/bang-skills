@@ -29,12 +29,43 @@ Ask the agent to explain something full of references and jargon, and compare it
 
 Note: `pstack:bro` already restates a message in plain language, but only after you got lost. This skill aims for the first message to be clear.
 
-## Friday, Dec 11: to be decided
+## Friday, Dec 11: `polish`
 
-Candidates: `pr-description`, `changelog`.
+Problem: before sending changes to `main` or a PR, I want the self-review pass I used to do when writing code by hand: is this good, what can be better, is anything leaking.
+
+### Flow
+
+1. **Scope:** only the changes: uncommitted work, or what the branch has that `main` doesn't. Never the whole repo.
+2. **File type:** criteria depend on whether it's code, config, or a skill. For skills, apply `writing-for-agents`.
+3. **Checks:**
+   - **Cleanup:** AI slop, unnecessary comments, dead code.
+   - **Simplicity:** KISS, nothing unused yet (YAGNI), no duplication.
+   - **Structure:** clear responsibilities (SOLID), good names, short functions.
+   - **Immutability:** avoid needless mutation; prefer `const` and read-only data.
+   - **Security:** secrets, personal data in logs, unvalidated input.
+   - **Validation:** run the project's linter, tests, and formatter.
+4. **Behavior-preserving refactor:** run tests before and after. Anything that would change behavior is reported as a suggestion, not applied.
+5. **Summary:** what changed, what was left as a suggestion, and why.
+
+### Decision
+
+Apply safe changes (cleanup, formatting) automatically; propose structural refactors for approval.
+
+### Related tools
+
+`polish` can call these as steps instead of duplicating them:
+
+- `/simplify`: reuse and simplification, but not my criteria, security, or validation.
+- `pstack:deslop`: AI slop only.
+- `security-review`: a separate security pass.
+- `pstack:thermo-nuclear-code-quality-review`: too heavy for small changes.
+
+Hand off to `commit-planning` when done.
 
 ## More ideas
 
+- `pr-description`: PR title and body from commits and the diff.
+- `changelog`: CHANGELOG and semver bump from Conventional Commits.
 - `skill-lint`: script that validates each `SKILL.md` frontmatter.
 - `secret-guard`: scans the diff for tokens, `.env` files, and keys before a commit.
 - `git-archaeology`: "why does this line exist?" using `blame` and `log -S`.
