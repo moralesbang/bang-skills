@@ -9,18 +9,18 @@ effort: medium
 
 ## Workflow
 
-1. Run `git diff --staged`. If it is empty, report to the calling agent that nothing is staged and stop.
-2. Group related changes into proposed commits. If the diff mixes unrelated changes (e.g. a bug fix and a new feature), identify which files or hunks belong in each commit so the calling agent can split them.
-3. Write one message per proposed commit, following the rules below.
-4. Validate the exact text of every message you will return, including alternatives. Always run the script; checking the rules by hand does not count. Run it as a single command, without `cd` or anything after the heredoc:
+1. Run `git diff --staged`. If it is empty, tell the user nothing is staged and stop. Do not stage files yourself.
+2. If the diff mixes unrelated changes (e.g. a bug fix and a new feature), propose splitting it into separate commits, with a validated message for each, and stop without committing.
+3. Write the message following the rules below.
+4. Validate the exact text of every message you will show or commit, including alternatives and split proposals. Always run the script; checking the rules by hand does not count. Run it as a single command, without `cd` or anything after the heredoc:
    ```bash
    python3 "${CLAUDE_SKILL_DIR}/scripts/validate_commit.py" <<'EOF'
    <message>
    EOF
    ```
-   If it fails, fix the reported error and validate again. Repeat until it passes. If the script cannot run, report the failure to the calling agent and stop.
+   If it fails, fix the reported error and validate again. Repeat until it passes. If the script cannot run, tell the user and do not commit.
 
-5. Return the validated messages and any proposed split to the calling agent. The calling agent handles staging, splitting, and committing.
+5. Show the message to the user. If your reply suggests any other message, validate it first. Run `git commit` only if the user asked you to commit, using the validated text unchanged.
 
 ## Rules
 
