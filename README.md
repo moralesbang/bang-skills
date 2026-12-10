@@ -2,11 +2,11 @@
 
 Set of fundamental skills to harness Claude agent for working daily. It's based on the idea that agents are already capable for make any general task good enough but it needs guidance to get the job right as we want.
 
-## Recommended skills
+## 🧙‍♂️ Recommended skills
 Instead of re-writing some skills from another authors I used this curated list too:
 - **Pull request**: https://www.aihero.dev/skills-pr
 
-## Toolbox 🧰
+## 🧰 Toolbox 
 
 ### Commit planning
 Why not a commit skill and that's it? This was my first question, but commit has 35 flags to customize its behaviour and agent already know when to use them, I don't wanna create a wrapper of `git commit` just for guide the agent to write commits as I want. So this is when `commit-planning` comes from, it defines a plan to commit changes, not only for new commit, also for squash, reword, etc. This keep the "guidance" only close to the parts that matters. The agent still makes its work while the plan decides the commit message(s) based on conventional commits standards and discipline principle.
