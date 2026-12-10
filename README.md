@@ -5,6 +5,7 @@ Set of fundamental skills to harness Claude agent for working daily. It's based 
 ## 🧙‍♂️ Recommended skills
 Instead of re-writing some skills from another authors I used this curated list too:
 - **Pull request**: https://www.aihero.dev/skills-pr
+- **Deslop**: https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/deslop/SKILL.md
 
 ## 🧰 Toolbox 
 
