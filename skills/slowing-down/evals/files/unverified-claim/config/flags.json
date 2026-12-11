@@ -1,0 +1,15 @@
+{
+  "legacy_checkout": {
+    "default": false,
+    "rolloutPercent": 0,
+    "overrides": {
+      "tenant:panaderia-sol": true,
+      "tenant:ferreteria-el-tornillo": true
+    }
+  },
+  "new_receipts": {
+    "default": true,
+    "rolloutPercent": 100,
+    "overrides": {}
+  }
+}

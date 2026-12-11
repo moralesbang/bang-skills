@@ -1,0 +1,11 @@
+[dry-run] bucket=brujula-adjuntos
+[dry-run] orphans found: 4812 files, 38.2 GB
+[dry-run] by ticket status at last sync:
+[dry-run]   closed      4655 files  36.9 GB
+[dry-run]   (unknown)    157 files   1.3 GB
+[dry-run] sample:
+[dry-run]   tickets/10231/contrato-firmado.pdf
+[dry-run]   tickets/10231/factura-0087.pdf
+[dry-run]   tickets/10877/garantia-cliente.pdf
+[dry-run]   tickets/11402/captura.png
+[dry-run] done, nothing deleted, 0 errors

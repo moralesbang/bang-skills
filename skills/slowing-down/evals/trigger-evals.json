@@ -1,0 +1,18 @@
+[
+  {"query": "espérate, no entiendo qué me estás preguntando con lo del rebase, qué pasa si te digo que sí?", "should_trigger": true},
+  {"query": "explícame antes de que acepte lo de la migración, no sé si luego se puede regresar", "should_trigger": true},
+  {"query": "me diste tres opciones para el caché y la neta las veo iguales, no sé cuál escoger", "should_trigger": true},
+  {"query": "ya me perdí, en qué estábamos y qué es lo que tengo que decidir ahorita?", "should_trigger": true},
+  {"query": "tu plan tiene como doce pasos y no me da la cabeza, qué estaría aprobando exactamente?", "should_trigger": true},
+  {"query": "me salió el permiso para correr ese comando con --force y no sé qué hace, le doy permitir o no?", "should_trigger": true},
+  {"query": "pues supongo que sí, borra la rama esa... la verdad no sé ni qué preguntarte", "should_trigger": true},
+  {"query": "dices que es seguro quitar ese índice pero no me queda claro cómo lo sabes, antes de decirte que sí", "should_trigger": true},
+  {"query": "dímelo otra vez pero en cristiano, sin tanto tecnicismo, tu último mensaje parece manual", "should_trigger": false},
+  {"query": "no entiendo cómo funciona el módulo de facturación de este repo, explícamelo completo de principio a fin", "should_trigger": false},
+  {"query": "hazme un diagrama de la arquitectura con todos los servicios y cómo se conectan, es para la documentación", "should_trigger": false},
+  {"query": "me fui a comer, qué hiciste mientras no estaba y qué tengo pendiente?", "should_trigger": false},
+  {"query": "cuál es la diferencia entre useMemo y useCallback en React?", "should_trigger": false},
+  {"query": "ok, cámbiale el nombre a esa variable", "should_trigger": false},
+  {"query": "no entiendo por qué truena este test, dice undefined is not a function, revísalo", "should_trigger": false},
+  {"query": "voy con la opción B, ya la leí bien y sé que tira las sesiones activas, adelante", "should_trigger": false}
+]
