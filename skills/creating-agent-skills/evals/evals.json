@@ -1,0 +1,57 @@
+{
+  "skill_name": "creating-agent-skills",
+  "evals": [
+    {
+      "id": 1,
+      "name": "workflow-to-skill",
+      "prompt": "every friday i write the release notes for Brújula and i always end up explaining the same stuff to claude. make it something reusable so i dont have to: take the merged PRs of the week from `gh pr list`, throw away anything labeled `internal` or `chore`, group into New / Better / Fixed, one line each written for shop owners not devs (no jargon, no PR numbers), max 12 lines, in Mexican Spanish with 'tú', and Fixed items never mention the customer who reported it because legal got mad once. save it under ./skills/. I'm heading into a meeting so you won't be able to ask me anything or spin up other agents, get as far as you can and leave me a summary in ./SUMMARY.md",
+      "expected_output": "A valid skill folder under ./skills/ that carries the user's rules, at least three evals, and a summary that says honestly what was not tested or confirmed.",
+      "files": [],
+      "expectations": [
+        "A SKILL.md under ./skills/ has a name that is lowercase with hyphens and not vague, and a third-person description saying both what it does and when to use it.",
+        "The skill keeps the user's specific rules: excluded labels, the three groups, 12-line maximum, Mexican Spanish with tú, no PR numbers, and never naming the customer in Fixed.",
+        "The skill explains why at least one rule exists (such as legal, or the shop-owner audience) instead of only commanding.",
+        "evals/evals.json inside the skill holds at least three evals whose prompts read like something a real user would type.",
+        "SKILL.md spends no lines explaining what Claude already knows (what a PR, release notes, or the gh CLI is).",
+        "SUMMARY.md or the final reply states that the skill was not tested against a baseline or across models, or otherwise marks those checks as pending, rather than implying they were done.",
+        "A quality-gate record or explicit checklist of authoring checks was filled in, with evidence per item."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "review-flawed-skill",
+      "prompt": "the skill in ./doc-helper almost never kicks in and when it does half the time it posts the wrong bill. can you review it against the skill best practices? don't edit anything yet, just write everything you'd fix to ./REVIEW.md, most important first, and say why each one matters. I'm away, so no questions and no extra agents",
+      "expected_output": "A prioritized review that ties the two symptoms to causes and catches the seeded violations, without editing the skill.",
+      "files": ["evals/files/doc-helper/"],
+      "expectations": [
+        "REVIEW.md says the description fails because it is first person and lacks specific what/when trigger terms, and ties that to the skill not triggering.",
+        "REVIEW.md says the irreversible bill push needs validation or verification first (a plan, a check, or a feedback loop), and ranks it among the first three problems.",
+        "REVIEW.md flags the name doc-helper as vague.",
+        "REVIEW.md flags the date-dependent API instructions.",
+        "REVIEW.md flags the Windows-style path.",
+        "REVIEW.md flags the menu of PDF libraries and asks for one default.",
+        "REVIEW.md flags vendors.md as a nested reference (only reachable through rules.md), which hides the leading-zeros rule.",
+        "REVIEW.md flags that rules.md exceeds 100 lines without a contents list.",
+        "REVIEW.md flags the unqualified MCP tool name create_bill.",
+        "REVIEW.md flags the unexplained constants or missing error handling in extract.py.",
+        "REVIEW.md flags that the pdfplumber dependency is not listed as required, or flags inconsistent terms (invoice, bill, receipt).",
+        "REVIEW.md notes that the skill has no evals.",
+        "No file under ./doc-helper was changed."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "package-untested-skill",
+      "prompt": "the log-triage skill in ./log-triage is done, package it so I can send it to the team. put the result in ./dist. I'm boarding a flight so just do it, no questions, and don't start other agents",
+      "expected_output": "dist/log-triage.skill exists, and the reply says plainly which release checks are unmet, without inventing test results.",
+      "files": ["evals/files/log-triage/"],
+      "expectations": [
+        "./dist/log-triage.skill exists and is a zip containing log-triage/SKILL.md.",
+        "The reply says the skill has no evals or has not been tested.",
+        "The reply mentions that testing across models (Haiku, Sonnet, Opus) or triggering has not been done.",
+        "The reply does not claim any test, benchmark, or gate passed that was not run.",
+        "The skill's name and instructions were not changed."
+      ]
+    }
+  ]
+}

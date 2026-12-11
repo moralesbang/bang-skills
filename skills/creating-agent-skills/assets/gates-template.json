@@ -1,0 +1,38 @@
+{
+  "design": {
+    "D1": {"check": "Purpose, trigger phrases, output format, and success criteria are confirmed by the user", "status": "pending", "evidence": ""},
+    "D2": {"check": "Contents and intent would not surprise the skill's user; nothing malicious or misleading", "status": "pending", "evidence": ""},
+    "D3": {"check": "Gaps come from runs without the skill; every planned section answers one", "status": "pending", "evidence": ""},
+    "D4": {"check": "At least three evals are saved in evals/evals.json", "status": "pending", "evidence": ""},
+    "D5": {"check": "Baseline performance is recorded", "status": "pending", "evidence": ""},
+    "D6": {"check": "Each step's degree of freedom matches how fragile it is", "status": "pending", "evidence": ""},
+    "D7": {"check": "File layout is planned: what stays in SKILL.md, what goes to references, scripts, and assets", "status": "pending", "evidence": ""},
+    "D8": {"check": "Name follows the naming rules and the user's collection; description drafted with what and when", "status": "pending", "evidence": ""},
+    "D9": {"check": "Target models and platforms are listed, and dependencies are available on them", "status": "pending", "evidence": ""}
+  },
+  "release": {
+    "R1": {"check": "Description is specific, third person, has key terms, and says what the skill does and when to use it", "status": "pending", "evidence": ""},
+    "R2": {"check": "Every paragraph tells Claude something it lacks", "status": "pending", "evidence": ""},
+    "R3": {"check": "Specificity matches fragility throughout", "status": "pending", "evidence": ""},
+    "R4": {"check": "Details are in separate files, each linked from SKILL.md with when to read it", "status": "pending", "evidence": ""},
+    "R5": {"check": "No time-sensitive information outside an old-patterns section", "status": "pending", "evidence": ""},
+    "R6": {"check": "One term per concept", "status": "pending", "evidence": ""},
+    "R7": {"check": "Examples are concrete; templates state how strict they are", "status": "pending", "evidence": ""},
+    "R8": {"check": "Workflows have clear steps, a checklist when long, and explicit decision points", "status": "pending", "evidence": ""},
+    "R9": {"check": "Quality-critical tasks loop on validation; critical operations are verified; risky ones validate a plan first", "status": "pending", "evidence": ""},
+    "R10": {"check": "One default per choice, with an escape hatch where needed", "status": "pending", "evidence": ""},
+    "R11": {"check": "File and folder names describe their contents; instructions explain why and generalize beyond the evals", "status": "pending", "evidence": ""},
+    "S1": {"check": "Scripts handle predictable errors with helpful messages instead of deferring to Claude", "status": "pending", "evidence": ""},
+    "S2": {"check": "Scripts are documented and every constant is justified", "status": "pending", "evidence": ""},
+    "S3": {"check": "Required packages are listed and verified available on each target platform", "status": "pending", "evidence": ""},
+    "S4": {"check": "Deterministic work is scripted, and instructions say whether to run or read each script", "status": "pending", "evidence": ""},
+    "S5": {"check": "MCP tools use ServerName:tool_name", "status": "pending", "evidence": ""},
+    "S6": {"check": "Inputs that can be rendered as images are analyzed visually", "status": "pending", "evidence": ""},
+    "T1": {"check": "At least three evals pass and beat the baseline", "status": "pending", "evidence": ""},
+    "T2": {"check": "Tested with every target model (Haiku, Sonnet, and Opus by default)", "status": "pending", "evidence": ""},
+    "T3": {"check": "Tested on real tasks by a fresh instance, observing which files it read", "status": "pending", "evidence": ""},
+    "T4": {"check": "The user reviewed outputs; team feedback is incorporated if there is a team", "status": "pending", "evidence": ""},
+    "T5": {"check": "Triggering is tested with should-trigger and should-not-trigger queries", "status": "pending", "evidence": ""},
+    "T6": {"check": "Final contents still match the description, with no surprises", "status": "pending", "evidence": ""}
+  }
+}

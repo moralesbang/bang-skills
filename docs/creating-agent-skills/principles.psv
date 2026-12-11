@@ -1,0 +1,123 @@
+# id|article lines|principle|original coverage|original evidence|file|anchor|enforced by
+P01|1-9|Good skills are concise, well structured, and tested with real usage|partial|Lean prompt and test loop; no explicit bar|SKILL.md|Two quality gates hold it to the authoring best practices|gates
+P02|11-22|The context window is shared; every loaded token competes|partial|Three-level loading; no sharing rationale|references/writing-skills.md|A skill shares the context window with|R2
+P03|24-30|Assume Claude is already smart; challenge each piece of information|partial|"Keep the prompt lean"|references/writing-skills.md|does Claude need this explained, and is it worth its tokens|R2
+P04|32-59|Concise versus verbose example|none||references/writing-skills.md|Account IDs have leading zeros|R2
+P05|61-63|Match specificity to fragility and variability|none||references/writing-skills.md|Match how specific the instructions are to how fragile the task is|D6, R3
+P06|65-82|High freedom: prose when many approaches work|none||references/writing-skills.md|Many approaches work and context decides|D6, R3
+P07|84-105|Medium freedom: pseudocode or parameterized scripts|none||references/writing-skills.md|One pattern is preferred and some variation is fine|D6, R3
+P08|107-127|Low freedom: exact scripts for fragile operations|none||references/writing-skills.md|Add no flags|D6, R3
+P09|129-132|Narrow bridge versus open field|none||references/writing-skills.md|On a narrow bridge, give exact steps|D6, R3
+P10|134-136|Test with every model you plan to use|none||SKILL.md|### 7. Test on every target model|T2
+P11|138-142|Per-model questions: Haiku guidance, Sonnet clarity, Opus over-explaining|none||references/running-evals.md|Does it avoid over-explaining?|T2
+P12|144-144|Aim for instructions that work on all target models|none||references/running-evals.md|one set of instructions that works on all of them|T2
+P13|146-156|name: 64 characters, lowercase, digits, hyphens, no XML, no reserved words|partial|quick_validate checks all but reserved words|scripts/quick_validate.py|RESERVED_WORDS = ("anthropic", "claude")|lint
+P14|158-166|description: non-empty, 1024 characters, no XML, what and when|partial|quick_validate accepts an empty description|scripts/quick_validate.py|must be a non-empty string|lint, R1
+P15|168-180|Consistent naming, gerund form preferred|none||references/writing-skills.md|Prefer the gerund form|D8
+P16|182-185|Noun phrases and verb forms are acceptable|none||references/writing-skills.md|Noun phrases (`invoice-processing`) and verbs|D8
+P17|187-199|Avoid vague, generic, reserved, or inconsistent names|none||references/writing-skills.md|Avoid vague names (`helper`, `utils`, `tools`)|lint, D8
+P18|201-203|Description says what the skill does and when to use it|full|"include both what the skill does AND specific contexts"|references/writing-skills.md|Say what the skill does **and** when to use it|lint, R1
+P19|205-211|Write the description in the third person|none|Optimizer prompt asked for the imperative instead|references/writing-skills.md|Third person: it is injected into the system prompt|lint, R1
+P20|213-217|Be specific with key terms; it competes with 100+ skills|full|"Pushy" guidance and trigger optimization|references/writing-skills.md|Name the specific terms users type|R1
+P21|219-249|Effective versus vague description examples|partial|One "pushy" example|references/writing-skills.md|# Vague|R1
+P22|251-253|SKILL.md is an overview that points to detail|full|Progressive Disclosure section|references/writing-skills.md|works like the table of contents of an onboarding guide|R4
+P23|255-259|Body under 500 lines; split when approaching|full|"<500 lines ideal"|scripts/lint_skill.py|MAX_BODY_LINES = 500|lint
+P24|261-292|Start simple: a lone SKILL.md|partial|Anatomy diagram|references/writing-skills.md|Start with SKILL.md alone|D7
+P25|294-373|Bundle more files as the skill grows; typical directory|full|Anatomy of a Skill|references/writing-skills.md|Add files as content outgrows it|D7
+P26|375-401|Pattern 1: guide with references|partial|"Reference files clearly"|references/writing-skills.md|**Guide with references.**|R4
+P27|403-437|Pattern 2: organize by domain, with grep hints|partial|Domain organization; no search hints|references/writing-skills.md|**By domain.**|R4
+P28|439-458|Pattern 3: conditional details|none||references/writing-skills.md|**Conditional details.**|R4
+P29|460-488|References one level deep|none||references/writing-skills.md|**One level deep.**|lint
+P30|490-515|Contents list for reference files over 100 lines|partial|Threshold was 300 lines|scripts/lint_skill.py|CONTENTS_REQUIRED_ABOVE = 100|lint
+P31|517-521|Break complex tasks into steps, with a copyable checklist|partial|TodoList reminder only|references/writing-skills.md|include a checklist to copy and tick off|R8
+P32|523-563|Checklist workflow without code|none||references/writing-skills.md|This works without code too|R8
+P33|565-608|Checklist workflow with code; return to an earlier step on failure|none||references/writing-skills.md|Say what to do on failure and which step to return to|R8, R9
+P34|610-614|Feedback loop: validate, fix, repeat|partial|Loops for building skills, not inside them|references/writing-skills.md|validate, fix, repeat, and proceed only when it passes|R9
+P35|616-634|A document can be the validator|none||references/writing-skills.md|a document Claude checks its work against|R9
+P36|636-652|Validate right after edits; proceed only on pass|none||SKILL.md|Start writing once it passes|R9
+P37|654-685|No time-sensitive information; use an old-patterns section|none||references/writing-skills.md|**Nothing that expires.**|lint, R5
+P38|687-703|Consistent terminology|none||references/writing-skills.md|**One term per concept.**|R6
+P39|705-709|Template pattern, strictness matched to need|partial|Strict template only|references/writing-skills.md|say how strict it is|R7
+P40|711-733|Strict template|full|"ALWAYS use this exact template"|references/writing-skills.md|Use exactly this structure|R7
+P41|735-756|Flexible template|none||references/writing-skills.md|adapt the sections to what you find|R7
+P42|758-798|Input/output example pairs|full|Examples pattern|references/writing-skills.md|show input/output pairs|R7
+P43|800-822|Conditional workflow with decision points|none||references/writing-skills.md|**Decision points.**|R8
+P44|824-826|Move large branches to separate files|none||references/writing-skills.md|When branches grow long, give each its own file|R8
+P45|828-832|Create evaluations before extensive documentation|none|Original drafts first, then tests|SKILL.md|Write evals before instructions|design gate
+P46|834-836|Identify gaps by running without the skill|none|Baseline ran only after drafting|SKILL.md|representative tasks **without** the skill|D3
+P47|837-837|Build three scenarios that test the gaps|partial|"2-3 realistic test prompts"|SKILL.md|Write at least three evals|lint, D4
+P48|838-838|Establish a baseline|partial|Baseline ran only after drafting|SKILL.md|Keep the results as the baseline|D5
+P49|839-839|Write minimal instructions|partial|"Keep the prompt lean"|SKILL.md|Write the minimum that closes the gaps|R2
+P50|840-842|Iterate against evaluations and baseline|full|The iteration loop|references/improving-skills.md|## The iteration loop|T1
+P51|844-857|Evaluation structure: skills, query, files, expected behavior|partial|Own evals.json format|references/schemas.md|`query` is `prompt`|
+P52|859-861|No built-in runner; evaluations are the source of truth|full|Ships its own runner and viewer|references/running-evals.md|**Aggregate.**|T1
+P53|863-867|Author with one Claude, test with another|partial|Subagents as executors|references/improving-skills.md|a **fresh** instance with the skill loaded is the user|T3
+P54|869-869|Complete a task first; notice what context you repeat|partial|"Extract answers from the conversation history"|SKILL.md|context a user had to supply repeatedly|D3
+P55|871-873|Identify the reusable pattern|partial|Same|SKILL.md|Mine the conversation first|D3
+P56|875-879|Claude knows the skill format natively|none||references/writing-skills.md|already knows how to lay out a skill|R2
+P57|881-881|Review for conciseness|partial|"Look at it with fresh eyes"|references/improving-skills.md|Review your own revision for explanations Claude doesn't need|R2
+P58|883-883|Improve information architecture|partial|Progressive disclosure|references/improving-skills.md|content that belongs in its own file|R4
+P59|885-885|Test on similar tasks with a fresh instance|partial|Subagent runs|references/improving-skills.md|real tasks close to, but not the same as|T3
+P60|887-887|Iterate from specific observations|full|Transcript review|references/improving-skills.md|Be specific:|T3
+P61|889-897|Use the skill in real workflows|partial|Test prompts only|references/quality-gates.md|A fresh instance, a real task, no hints|T3
+P62|899-901|Observe struggles, successes, surprises|partial|"Read the transcripts"|references/improving-skills.md|struggles, succeeds, or surprises you|T3
+P63|903-905|Raise prominence, strengthen wording, or restructure|none|Original only discourages MUST|references/improving-skills.md|Strengthen the wording ("MUST filter")|T3
+P64|907-909|Retest on similar requests, keep going with usage|full|The iteration loop|references/improving-skills.md|Retest on similar requests|T3
+P65|911-915|Gather team feedback: activation, clarity, gaps|none||references/improving-skills.md|Does it activate when expected?|T4
+P66|917-917|Why it works: observed behavior over assumptions|partial|Implied|references/improving-skills.md|Trust what it did over what you assumed|T3
+P67|919-923|Watch for unexpected exploration paths|none||references/improving-skills.md|Files read in an unexpected order|T3
+P68|924-924|Watch for missed connections|none||references/improving-skills.md|A reference not followed|T3
+P69|925-925|Watch for overreliance on a file|none||references/improving-skills.md|The same file read again and again|T3
+P70|926-926|Watch for ignored content|none||references/improving-skills.md|A file never read|T3
+P71|928-928|Name and description are the critical metadata|full|Description optimization|references/improving-skills.md|Fix `name` and `description` first|T5
+P72|930-939|Forward slashes in every path|none||scripts/lint_skill.py|WINDOWS_PATH|lint
+P73|941-956|One default with an escape hatch, not a menu|none||references/writing-skills.md|**One default.**|R10
+P74|958-960|Script guidance applies only to skills with code|none||SKILL.md|If the skill will run code, use packages, or call MCP tools|
+P75|962-992|Solve, don't defer: handle errors in scripts|none||references/writing-scripts.md|## Solve, don't defer|S1
+P76|994-1013|Justify constants|none||references/writing-scripts.md|Justify every constant|S2
+P77|1015-1024|Utility scripts: reliable, cheap, fast, consistent|full|"Look for repeated work"; scripts/|references/writing-scripts.md|costs no context, takes no time to generate|S4
+P78|1026-1065|Instruction files point at scripts that run unloaded|full|"scripts can execute without loading"|references/writing-scripts.md|Only its output enters context|S4
+P79|1067-1072|State whether to run or read a script|none||references/writing-scripts.md|## Run or read|S4
+P80|1074-1105|Document script commands and output|none||references/writing-scripts.md|Show the command and what it prints|S2
+P81|1107-1127|Use visual analysis; bundle the conversion script|none||references/writing-scripts.md|## Visual inputs|S6
+P82|1129-1135|Plan, validate, execute with a plan file|none||references/writing-scripts.md|**write a plan file**|R9
+P83|1137-1142|Why: early errors, machine checks, safe iteration, clear debugging|none||references/writing-scripts.md|revise the plan freely before anything is touched|R9
+P84|1144-1144|Use it for batch, destructive, complex, high-stakes work|none||references/writing-scripts.md|For batch edits, destructive changes, complex rules, or high stakes|R9
+P85|1146-1146|Verbose validators with specific messages|none||references/writing-scripts.md|Make the validator verbose|R9
+P86|1148-1155|Package limits per platform; list and verify packages|partial|compatibility field mentioned|references/writing-scripts.md|no network and no runtime installs|lint, S3
+P87|1157-1168|Runtime: metadata preloaded, files on demand, scripts unloaded|full|Three-level loading|references/writing-scripts.md|metadata is preloaded, SKILL.md and references are read on demand|
+P88|1170-1172|Paths matter; descriptive file names|none||references/writing-skills.md|**Descriptive names.**|lint, R11
+P89|1174-1177|Organize directories by domain or feature|full|Domain organization|references/writing-skills.md|folders by domain or feature|R11
+P90|1179-1179|Bundle comprehensive resources|partial|"unlimited" bundled resources|references/writing-skills.md|**Be generous.**|
+P91|1181-1181|Prefer scripts for deterministic operations|full|scripts/ for deterministic tasks|references/writing-scripts.md|any deterministic or repeated operation|S4
+P92|1183-1186|Make execution intent clear|none||references/writing-scripts.md|Say which one you mean|S4
+P93|1188-1188|Test file access patterns with real requests|none||references/writing-scripts.md|watch whether it finds the right file|T3
+P94|1190-1204|On-demand domain files example|full|Domain organization|references/writing-skills.md|so a sales question never loads finance schemas|
+P95|1206-1224|Fully qualified MCP tool names|none||references/writing-scripts.md|`ServerName:tool_name`|S5
+P96|1226-1242|Don't assume tools are installed|none||references/writing-scripts.md|Never assume one is present|lint, S3
+P97|1244-1253|Frontmatter requirements, restated|partial|quick_validate|references/writing-skills.md|Non-empty, at most 1024 characters|lint
+P98|1255-1257|Token budget: 500 lines, restated|full|"<500 lines ideal"|references/writing-skills.md|Keep its body under 500 lines|lint
+P99|1259-1262|Verify before sharing a skill|none||SKILL.md|### 9. Release gate|release gate
+C01|1263-1265|Checklist: description specific, key terms|partial|Guidance, no check|assets/gates-template.json|Description is specific, third person, has key terms|R1
+C02|1266-1266|Checklist: description has what and when|partial|Guidance, no check|assets/gates-template.json|says what the skill does and when to use it|R1
+C03|1267-1267|Checklist: body under 500 lines|partial|Guidance, no check|scripts/lint_skill.py|keep it under {MAX_BODY_LINES}|lint
+C04|1268-1268|Checklist: details in separate files|partial|Guidance, no check|assets/gates-template.json|Details are in separate files|R4
+C05|1269-1269|Checklist: no time-sensitive information|none||assets/gates-template.json|No time-sensitive information|R5
+C06|1270-1270|Checklist: consistent terminology|none||assets/gates-template.json|One term per concept|R6
+C07|1271-1271|Checklist: concrete examples|none||assets/gates-template.json|Examples are concrete|R7
+C08|1272-1272|Checklist: references one level deep|none||scripts/lint_skill.py|keep references one level deep|lint
+C09|1273-1273|Checklist: progressive disclosure|partial|Guidance, no check|assets/gates-template.json|each linked from SKILL.md with when to read it|R4
+C10|1274-1275|Checklist: clear workflow steps|none||assets/gates-template.json|Workflows have clear steps|R8
+C11|1276-1278|Checklist: scripts solve, not defer|none||assets/gates-template.json|instead of deferring to Claude|S1
+C12|1279-1279|Checklist: explicit, helpful error handling|none||assets/gates-template.json|handle predictable errors with helpful messages|S1
+C13|1280-1280|Checklist: no voodoo constants|none||assets/gates-template.json|every constant is justified|S2
+C14|1281-1281|Checklist: packages listed and verified|none||assets/gates-template.json|Required packages are listed and verified available|S3
+C15|1282-1282|Checklist: scripts documented|none||assets/gates-template.json|Scripts are documented|S2
+C16|1283-1283|Checklist: no Windows paths|none||scripts/lint_skill.py|use forward slashes in|lint
+C17|1284-1284|Checklist: validation for critical operations|none||assets/gates-template.json|critical operations are verified|R9
+C18|1285-1286|Checklist: feedback loops|none||assets/gates-template.json|Quality-critical tasks loop on validation|R9
+C19|1287-1289|Checklist: at least three evaluations|partial|"2-3"|assets/gates-template.json|At least three evals pass|T1
+C20|1290-1290|Checklist: tested with Haiku, Sonnet, Opus|none||assets/gates-template.json|Haiku, Sonnet, and Opus by default|T2
+C21|1291-1291|Checklist: real usage scenarios|partial|Realistic prompts|assets/gates-template.json|Tested on real tasks by a fresh instance|T3
+C22|1292-1293|Checklist: team feedback|none||assets/gates-template.json|team feedback is incorporated|T4
+N01|1294-1308|Next steps: links to other pages; no authoring principle|n/a||||

@@ -1,0 +1,82 @@
+[
+  {
+    "query": "i keep pasting the same 15 lines into claude every monday to build the sales recap (pull from sheets, drop refunds, group by store). can you turn that into something it just knows how to do?",
+    "should_trigger": true
+  },
+  {
+    "query": "make me a skill for reviewing our terraform PRs. the checklist: every resource has owner + cost-center tags, no public buckets, state never local. people keep forgetting the tagging one",
+    "should_trigger": true
+  },
+  {
+    "query": "my invoice-parser skill never fires when I drop a pdf, i always have to call it by hand. its description is just 'Parses invoices.' fix it?",
+    "should_trigger": true
+  },
+  {
+    "query": "ok that worked great, the whole thing with the csv cleanup and the weird date columns. save this as something reusable so I don't have to explain it all again next month",
+    "should_trigger": true
+  },
+  {
+    "query": "I rewrote my changelog-writer skill yesterday and kept the old version too. is the new one actually better? how would you run both on real prompts and get me numbers",
+    "should_trigger": true
+  },
+  {
+    "query": "revisa esta skill contra las buenas prácticas de Anthropic y dime qué le falta antes de compartirla con el equipo:\n---\nname: emails\ndescription: Te ayudo con correos de onboarding\n---\nEscribe el correo. Usa un tono amable.",
+    "should_trigger": true
+  },
+  {
+    "query": "need to send my brand-voice skill to a coworker who uses claude.ai, how do I package it into one file and make sure it's valid",
+    "should_trigger": true
+  },
+  {
+    "query": "my deploy-helper skill triggers on literally everything, even css questions. its description: 'Use for any development, code, server or release question.' tighten it up and prove it doesn't do that anymore",
+    "should_trigger": true
+  },
+  {
+    "query": "quiero una skill que cuando alguien suba un contrato le saque fechas, montos y cláusulas de salida en una tabla, con pruebas para saber que sí jala",
+    "should_trigger": true
+  },
+  {
+    "query": "one of my SKILL.md files is 900 lines and claude ignores half of it. how do we split it up properly without losing anything, then test it with haiku too",
+    "should_trigger": true
+  },
+  {
+    "query": "write a slash-free bash script that renames all photos in ~/Pictures/boda by date taken, i'll only need it this once",
+    "should_trigger": false
+  },
+  {
+    "query": "add a section to our CLAUDE.md telling agents to use pnpm and never npm",
+    "should_trigger": false
+  },
+  {
+    "query": "what skills do I have installed right now and which one would you use for a pdf?",
+    "should_trigger": false
+  },
+  {
+    "query": "i want to get better at public speaking, put together a 6 week plan to build the skill with exercises per week",
+    "should_trigger": false
+  },
+  {
+    "query": "package this python project as a wheel and publish a test build, pyproject.toml is already there",
+    "should_trigger": false
+  },
+  {
+    "query": "write evals for our support chatbot's prompt: 20 cases with a grader, results into results.csv. it calls the openai api",
+    "should_trigger": false
+  },
+  {
+    "query": "benchmark the two json parsers in src/parse and tell me which is faster, with variance",
+    "should_trigger": false
+  },
+  {
+    "query": "use the commit-planning skill to split these changes into commits",
+    "should_trigger": false
+  },
+  {
+    "query": "update the skills section of my resume.md to mention kubernetes and three years of go",
+    "should_trigger": false
+  },
+  {
+    "query": "build an mcp server that exposes our inventory database with two tools, search and reserve",
+    "should_trigger": false
+  }
+]

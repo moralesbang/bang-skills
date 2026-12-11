@@ -1,0 +1,56 @@
+# capability of the original skill-creator|file|anchor
+Join the user at any stage|SKILL.md|Find where the user is and start there
+Skip evals on request ("vibe")|SKILL.md|iterate by feel
+Adapt vocabulary to the user|SKILL.md|match their vocabulary
+Capture intent from the conversation; confirm before proceeding|SKILL.md|Have the user confirm the answers
+Decide whether evals suit the skill|SKILL.md|Suggest a default and let the user decide
+Interview about edge cases, formats, dependencies|SKILL.md|Ask about edge cases and example files
+Research with MCP servers and similar skills|SKILL.md|Research with available MCP servers
+Frontmatter fields, including compatibility|references/writing-skills.md|`compatibility`
+"Pushy" descriptions|references/writing-skills.md|Lean slightly pushy
+Anatomy: scripts, references, assets|references/writing-skills.md|files used in the output: templates, icons, fonts
+Principle of lack of surprise|SKILL.md|would surprise their user
+Imperative voice, explain the why|references/writing-skills.md|Explain *why* a rule matters
+evals.json and its sign-off by the user|SKILL.md|Do these look right
+All JSON schemas|references/schemas.md|## analysis.json
+Paired with-skill and baseline runs in one turn|references/running-evals.md|in the same turn
+Snapshot baseline for an existing skill|references/running-evals.md|skill-snapshot/
+eval_metadata.json per eval and iteration|references/running-evals.md|they don't carry over
+Assertions drafted during runs|references/running-evals.md|## 2. Draft assertions
+One-chance timing capture|references/running-evals.md|stored nowhere else
+Grader agent|agents/grader.md|critique the evals themselves
+Grading field names|references/running-evals.md|`text`, `passed`, and `evidence`
+Benchmark aggregation|scripts/aggregate_benchmark.py|def aggregate_results
+Analyst pass|references/running-evals.md|Analyzing Benchmark Results
+Eval viewer, server mode|eval-viewer/generate_review.py|server.serve_forever()
+Eval viewer, static mode|references/running-evals.md|--static
+Previous-iteration comparison|references/running-evals.md|--previous-workspace
+Explain the viewer to the user|references/running-evals.md|I've opened the results in your browser
+feedback.json; empty means fine|references/running-evals.md|Empty feedback means the output was fine
+Stop the viewer|references/running-evals.md|kill $VIEWER_PID
+Do not use other testing skills|SKILL.md|/skill-test
+Viewer before self-evaluation|SKILL.md|Generate the eval viewer before judging outputs yourself
+Generalize from feedback|references/improving-skills.md|**Generalize.**
+Keep the prompt lean|references/improving-skills.md|**Keep it lean.**
+Bundle repeated work|references/improving-skills.md|**Bundle repeated work.**
+Iteration loop and stop conditions|references/improving-skills.md|progress stalls
+Expand the test set at larger scale|SKILL.md|once more at larger scale
+Blind comparison|agents/comparator.md|WITHOUT knowing which skill
+Post-hoc analysis|agents/analyzer.md|WHY the winner won
+Trigger queries and near misses|references/optimizing-triggers.md|near misses
+Trigger query review page|assets/eval_review.html|Export Eval Set
+Trigger optimization loop with train/test split|scripts/run_loop.py|def split_eval_set
+Trigger scoring|scripts/run_eval.py|def run_single_query
+Description rewriting|scripts/improve_description.py|def improve_description
+Optimization report|scripts/generate_report.py|def generate_html
+How triggering works|references/optimizing-triggers.md|one-step requests
+Apply best_description, show before and after|references/optimizing-triggers.md|before, after, and scores
+Frontmatter validation|scripts/quick_validate.py|def validate_skill
+Packaging to .skill|scripts/package_skill.py|zipfile.ZipFile
+present_files delivery|SKILL.md|`present_files`
+Claude.ai adaptations|references/platforms.md|## Claude.ai, or any host without subagents
+Cowork adaptations|references/platforms.md|## Cowork
+Cowork to-do reminder|references/platforms.md|Create evals JSON and run `eval-viewer/generate_review.py` so human can review test cases
+Updating an installed skill keeps its name|references/platforms.md|not `research-helper-v2`
+Copy read-only skills before editing|references/platforms.md|somewhere writable first
+License|LICENSE.txt|Apache License
