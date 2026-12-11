@@ -183,6 +183,9 @@ def run_single_query(
                             return triggered
 
                     elif event.get("type") == "result":
+                        # Usage limits and API errors arrive here; they say nothing about triggering
+                        if event.get("is_error") and event.get("subtype") != "error_max_turns":
+                            raise RuntimeError(f"claude -p failed: {event.get('result') or event.get('subtype')}")
                         return triggered
         finally:
             # Clean up process on any exit path (return, exception, timeout)
